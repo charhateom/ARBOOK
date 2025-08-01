@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.2/dist/mindar-image-aframe.prod.js"></script>
+    <script>
+    window.addEventListener('load', () => {
+      fetch('./dpdb.json')
+        .then(response => response.json())
+        .then(dpdb => {
+          if (AFRAME.utils && AFRAME.utils.device && AFRAME.utils.device.deviceParams) {
+            AFRAME.utils.device.deviceParams.dpdb = dpdb;
+            console.log('Custom dpdb.json loaded successfully');
+          } else {
+            console.warn('A-Frame deviceParams is not available');
+          }
+        })
+        .catch(err => {
+          console.error('Failed to load custom dpdb.json', err);
+        });
+    });
+  </script>
+    <script>
+        window.onload = function () {
+            const videoElements = [];
+            const previewButtons = [];
+            let currentVideo = null;
+
+            for (let i = 0; i < 10; i++) {
+                const videoElement = document.querySelector(`#video-${i}`);
+                const previewButton = document.querySelector(`#preview-${i}`);
+                const targetEntity = document.querySelector(`#mytarget-${i}`);
+
+                videoElements.push(videoElement);
+                previewButtons.push(previewButton);
+
+                targetEntity.addEventListener("targetFound", () => {
+                    previewButton.setAttribute("visible", true);
+                    currentVideo = videoElement;
+                });
+
+                targetEntity.addEventListener("targetLost", () => {
+                    if (currentVideo === videoElement) {
+                        videoElement.pause();
+                        videoElement.currentTime = 0;
+                        previewButton.setAttribute("visible", false);
+                        currentVideo = null;
+                    }
+                });
+
+                previewButton.addEventListener("click", () => {
+                    previewButton.setAttribute("visible", false);
+                    videoElement.play();
+                });
+            }
+        };
+    </script>
+</head>
+<body>
+    <a-scene mindar-image="imageTargetSrc: ./targets.mind;" color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+        <a-assets>
+            <img id="preview-image" src="./play.png" />
+            <video id="video-0" loop="true" src="https://d2wgmlzg2z28oi.cloudfront.net/11_12_Taj_AR%20Transition_001.mp4" crossorigin="anonymous"></video>
+            <video id="video-1" loop="true" src="https://d2wgmlzg2z28oi.cloudfront.net/20_21_Police%20Station_AR%20Transition_002.mp4" crossorigin="anonymous"></video>
+            <video id="video-2" loop="true" src="https://d2wgmlzg2z28oi.cloudfront.net/30_31_Flora%20Fountain_AR%20Transition_001.mp4" crossorigin="anonymous"></video>
+            <video id="video-3" loop="true" src="https://d2wgmlzg2z28oi.cloudfront.net/36_Horniman_AR%20Transition_002.mp4" crossorigin="anonymous"></video>
+            <video id="video-4" loop="true" src="https://d2wgmlzg2z28oi.cloudfront.net/44_45_Rajabhai_AR%20Transition_001.mp4" crossorigin="anonymous"></video>
+            <video id="video-5" loop="true" src="https://d2wgmlzg2z28oi.cloudfront.net/60_61_61_Art%20Deco_AR%20Transitions_002.mp4" crossorigin="anonymous"></video>
+            <video id="video-6" loop="true" src="https://d2wgmlzg2z28oi.cloudfront.net/62_63_64_MCGM_AR%20Transition_001.mp4" crossorigin="anonymous"></video>
+            <video id="video-7" loop="true" src="https://d2wgmlzg2z28oi.cloudfront.net/64_65_Train%20Station_AR%20Transition_002.mp4" crossorigin="anonymous"></video>
+            <video id="video-8" loop="true" src="https://d2wgmlzg2z28oi.cloudfront.net/80_81_Banganga_AR%20Transition_001.mp4" crossorigin="anonymous"></video>
+            <video id="video-9" loop="true" src="https://d2wgmlzg2z28oi.cloudfront.net/High%20Court_AR%20Transition_001.mp4" crossorigin="anonymous"></video>
+        </a-assets>
+
+        <a-camera position="0 0 0" look-controls="enabled: false" cursor="fuse: false; rayOrigin: mouse;" raycaster="far: 10000; objects: .clickable"></a-camera>
+
+        <!-- Markers and Videos -->
+        <a-entity id="mytarget-0" mindar-image-target="targetIndex: 0">
+            <a-video webkit-playsinline playsinline width="1" height="0.552" position="0 0 0" src="#video-0"></a-video>
+            <a-image id="preview-0" visible="false" class="clickable" src="#preview-image" width="0.2" height="0.2" position="0 0 0.1"></a-image>
+        </a-entity>
+
+        <a-entity id="mytarget-1" mindar-image-target="targetIndex: 1">
+            <a-video webkit-playsinline playsinline width="1" height="0.552" position="0 0 0" src="#video-1"></a-video>
+            <a-image id="preview-1" visible="false" class="clickable" src="#preview-image" width="0.2" height="0.2" position="0 0 0.1"></a-image>
+        </a-entity>
+
+        <a-entity id="mytarget-2" mindar-image-target="targetIndex: 2">
+            <a-video webkit-playsinline playsinline width="1" height="0.552" position="0 0 0" src="#video-2"></a-video>
+            <a-image id="preview-2" visible="false" class="clickable" src="#preview-image" width="0.2" height="0.2" position="0 0 0.1"></a-image>
+        </a-entity>
+
+        <a-entity id="mytarget-3" mindar-image-target="targetIndex: 3">
+            <a-video webkit-playsinline playsinline width="1" height="0.552" position="0 0 0" src="#video-3"></a-video>
+            <a-image id="preview-3" visible="false" class="clickable" src="#preview-image" width="0.2" height="0.2" position="0 0 0.1"></a-image>
+        </a-entity>
+
+        <a-entity id="mytarget-4" mindar-image-target="targetIndex: 4">
+            <a-video webkit-playsinline playsinline width="1" height="0.552" position="0 0 0" src="#video-4"></a-video>
+            <a-image id="preview-4" visible="false" class="clickable" src="#preview-image" width="0.2" height="0.2" position="0 0 0.1"></a-image>
+        </a-entity>
+
+        <a-entity id="mytarget-5" mindar-image-target="targetIndex: 5">
+            <a-video webkit-playsinline playsinline width="1" height="0.552" position="0 0 0" src="#video-5"></a-video>
+            <a-image id="preview-5" visible="false" class="clickable" src="#preview-image" width="0.2" height="0.2" position="0 0 0.1"></a-image>
+        </a-entity>
+
+        <a-entity id="mytarget-6" mindar-image-target="targetIndex: 6">
+            <a-video webkit-playsinline playsinline width="1" height="0.552" position="0 0 0" src="#video-6"></a-video>
+            <a-image id="preview-6" visible="false" class="clickable" src="#preview-image" width="0.2" height="0.2" position="0 0 0.1"></a-image>
+        </a-entity>
+
+        <a-entity id="mytarget-7" mindar-image-target="targetIndex: 7">
+            <a-video webkit-playsinline playsinline width="1" height="0.552" position="0 0 0" src="#video-7"></a-video>
+            <a-image id="preview-7" visible="false" class="clickable" src="#preview-image" width="0.2" height="0.2" position="0 0 0.1"></a-image>
+        </a-entity>
+
+        <a-entity id="mytarget-8" mindar-image-target="targetIndex: 8">
+            <a-video webkit-playsinline playsinline width="1" height="0.552" position="0 0 0" src="#video-8"></a-video>
+            <a-image id="preview-8" visible="false" class="clickable" src="#preview-image" width="0.2" height="0.2" position="0 0 0.1"></a-image>
+        </a-entity>
+
+        <a-entity id="mytarget-9" mindar-image-target="targetIndex: 9">
+            <a-video webkit-playsinline playsinline width="1" height="0.552" position="0 0 0" src="#video-9"></a-video>
+            <a-image id="preview-9" visible="false" class="clickable" src="#preview-image" width="0.2" height="0.2" position="0 0 0.1"></a-image>
+        </a-entity>
+    </a-scene>
+</body>
+</html>
